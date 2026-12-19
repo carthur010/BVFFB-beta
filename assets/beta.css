@@ -70,3 +70,65 @@ summary{font-weight:650;cursor:pointer;padding:8px 0}
 
 .feed,.ticker{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.feed{justify-content:space-between;color:var(--muted);font-size:14px;margin-bottom:12px}.feed button{padding:9px 12px;font-size:14px}.ticker a{font-weight:600;color:var(--ink);background:var(--soft);padding:8px;border-radius:6px}.feed small:empty{display:none}.banner .tlogo.crest{display:grid;place-items:center}.braf:has(details[open]) .banner{flex-direction:column}.bnote{margin:0}.labbody .playergrid a{display:inline-block;padding:6px 0}.labbody h2{overflow-wrap:anywhere}.hm>.legacy>summary{font:700 24px var(--display);text-transform:uppercase}.bteam select{font-size:16px}.labbody .xchoice button{flex:1}.labbody .xchoice span{padding:8px}
 @media(max-width:780px){.feed{font-size:12px;gap:4px}.feed button{font-size:13px;min-height:40px}.bnote{font-size:12px}.labtable{max-width:100%}.bround .scores{padding-bottom:4px}.lablinks a{padding:12px 3px}}
+
+/* League archive homepage */
+.honors,.seasonbox{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:22px 26px}
+.halltitle,.hallfoot,.ledger a{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.halllabel{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.halltitle h2{font:800 46px/1 var(--display);text-transform:uppercase;margin:4px 0 0;letter-spacing:-.015em}
+.halltitle>a,.hallfoot button{font:700 14px var(--body);color:var(--ink);text-decoration:none;cursor:pointer;background:none;border:none;white-space:nowrap;padding:10px 0}
+.halltitle>a:hover,.hallfoot button:hover{text-decoration:underline}
+.hallstats{display:flex;align-items:center;gap:24px;color:var(--muted);font-size:14px;padding:12px 0 16px}
+.hallstats b{color:var(--ink);font-size:16px;font-variant-numeric:tabular-nums}
+.honors .rafters{padding:0 1.5%;gap:15px;border-top:4px solid #916e36}
+.honors .banner{background:linear-gradient(112deg,#192b4a,#0f1b33);color:white;border-top:5px solid #c52338;padding:18px 8px 35px;gap:6px;text-decoration:none;align-items:center;transition:transform .16s}
+.honors .banner:hover{transform:translateY(3px)}
+.honors .banner:first-child{background:linear-gradient(115deg,#dfb658,#ffe5a0 53%,#dbac4f);color:#15223b;border-color:#14223b}
+.honors .banner:first-child :is(.yr,.tm){color:#16213e}
+.honors .banner .yr{color:#f3cf7e;font-size:38px}
+.honors .banner .who{font-size:19px}
+.honors .banner .tm{color:#dbe3f4;font-size:13px}
+.honors .banner .tlogo{width:38px!important;height:38px!important;display:grid;place-items:center;margin-bottom:0}
+.honors:not(.expanded) .banner:nth-child(n+6){display:none}
+.hallfoot{font-size:14px;margin:8px 0 -8px}
+.hallfoot b{font-weight:500;color:var(--muted)}
+.heritage .leaders{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.heritage .leaders .head h3{font-size:24px}
+.heritage .leaders tr:first-child td{background:color-mix(in srgb,#d2a036 12%,var(--surface))}
+.heritage .leaders summary{font-size:13px;color:var(--muted);margin-top:6px}
+.ledger{display:grid;flex:1;grid-template-rows:repeat(5,1fr)}
+.ledger a{padding:11px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.ledger a:last-child{border:none}
+.ledger a:hover b{text-decoration:underline}
+.ledger small{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+.ledger strong{font:700 32px var(--display);color:var(--accent);white-space:nowrap}
+.seasonbox .halltitle h2{font-size:28px}
+.seasonbox .bgrid{margin:14px 0;grid-template-columns:minmax(0,2fr) minmax(240px,1fr)}
+.seasonbox .bround{padding:14px}
+.seasonbox .scores{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seasonbox .bgame{padding:12px}
+.seasonbox .pair{margin:14px 0}
+.seasonbox .bteam p{margin:6px 0;font-size:14px}
+@media(max-width:1100px){.seasonbox .scores{grid-template-columns:1fr}.heritage .leaders{grid-template-columns:1fr}.honors .rafters{gap:8px;padding:0}}
+@media(max-width:780px){
+ .honors,.seasonbox,.heritage .leaders .card{padding:15px}
+ .halllabel{font-size:10px;letter-spacing:.07em;display:block}
+ .halltitle h2{font-size:36px}
+ .honors .halltitle{align-items:flex-end}
+ .halltitle>a,.hallfoot button{font-size:13px}
+ .hallstats{gap:0;justify-content:space-between;font-size:12px;padding:10px 0 12px}
+ .hallstats b{font-size:13px}
+ .honors .rafters{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .honors:not(.expanded) .banner:nth-child(n+4){display:none}
+ .honors .banner{padding:12px 4px 28px;gap:5px}
+ .honors .banner .who{font-size:16px}
+ .honors .banner .yr{font-size:30px}
+ .honors .banner .tm{font-size:11px;overflow-wrap:anywhere}
+ .honors .banner .tlogo{width:30px!important;height:30px!important}
+ .hallfoot{font-size:13px;gap:5px}
+ .hallfoot b{display:none}.hallfoot span{font-size:0}.hallfoot span a{font-size:13px}
+ .heritage .leaders .head h3{font-size:20px}
+ .heritage .leaders :is(th,td){padding:8px 5px}
+ .seasonbox .bgrid{grid-template-columns:1fr}
+}
+@media(max-width:530px){.heritage .leaders :is(th,td):is(:nth-child(4),:nth-child(6)){display:none}.hallstats span:last-child{display:none}}
