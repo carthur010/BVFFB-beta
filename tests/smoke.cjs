@@ -20,7 +20,7 @@ const ctx = {
 };
 ctx.window = ctx;
 const code = read('assets/site.js').replace('window.STALE=staleBanner;',
-  'window.qa={swapModel,SEASONS,paths,curS,playerPage,setP:a=>picks=a};window.STALE=staleBanner;');
+  'window.qa={cpDrawMany,cpDist,cpClean,cpReadResults,bracketState,cupGames,cpGameUrl,swapModel,SEASONS,paths,curS,playerPage,setP:a=>picks=a};window.STALE=staleBanner;');
 vm.createContext(ctx);
 vm.runInContext(code,ctx);
 async function check() {
@@ -43,11 +43,25 @@ async function check() {
     assert.equal(q.paths().length,1);
   }
   q.setP([]);
+  const b = q.bracketState();
+  const draws = q.cpDrawMany([],10000);
+  assert.equal(Object.values(draws.counts).reduce((a,b)=>a+b,0),10000);
+  assert.equal(q.cpDist(draws.ids).length,1);
+  for (const p of paths) {
+    const ids=p.seq.map(t=>t.id);
+    const input=[[b.sd(4),b.sd(5)],[b.sd(3),b.sd(6)],[b.sd(1),p.seq[0]],[b.sd(2),p.seq[1]],[p.seq[2],p.seq[3]]].map(([a,d],i)=>[b.wks[Math.floor(i/2)],a.id,a.id===ids[i]?140:90,d.id,100,'P'].join(',')).join(';');
+    assert.deepEqual(q.cpReadResults(b,input),ids);
+  }
   for (const id of Object.keys(ctx.HIST.P)) assert(q.playerPage(+id).length);
   for (const name of ['swap','yearbook','trees','players','scout','picks','explore','now',
-    'playoffs','standings','records','franchise','h2h','achievements','draft','trades','waivers']) {
+    ...q.cupGames.map(g=>q.cpGameUrl(g).slice(1)),'playoffs','playoffs-predict','playoffs-simulate','playoffs-matchups','playoffs-odds','playoffs-teams','playoffs-history','playoffs-championship',...Array.from({length:15},(_,i)=>'playoffs-year/'+(2011+i)),'standings','records','franchise','h2h','achievements','draft','trades','waivers']) {
     ctx.location.hash = '#' + name;
     ctx.ROUTE();
+    if(name.startsWith('playoffs')){
+      assert.doesNotMatch(app.innerHTML,/NaN|undefined|Infinity/,name);
+      if(name.startsWith('playoffs-game'))assert(app.innerHTML.includes('Recorded total')||app.innerHTML.includes('No starter data'),name);
+      if(name.startsWith('playoffs-year'))assert(app.innerHTML.includes('Season Archive'),name);
+    }
     assert(app.innerHTML.length > 700,name);
   }
   console.log('Passed beta snapshot, schedule, bracket, player and route checks.');
