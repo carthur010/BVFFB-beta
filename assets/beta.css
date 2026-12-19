@@ -552,3 +552,23 @@ main:has(>.mc-center){max-width:1440px;padding-top:18px}
  .mc-center .tile .v{font-size:20px}
  .mc-center .mc-insight>b:first-of-type{font-size:19px}
 }
+
+
+/* Official playoff bracket: compact live matchup probability. */
+.runGame:has(.cpLiveOdds){grid-template-rows:1fr 1fr auto}
+.cpLiveOdds{padding:5px 9px 7px;border-top:1px solid var(--line);min-width:0}
+.cpLiveOddsLabels{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:5px;font-size:10px;line-height:1.2;margin-bottom:4px}
+.cpLiveOddsLabels b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.cpLiveOddsLabels b:last-child{text-align:right}
+.cpLiveOddsLabels>span{font-size:9px;font-weight:600;color:var(--muted);white-space:nowrap}
+.cpLiveOddsBar{height:5px;border-radius:999px;background:#52688f;overflow:hidden}
+.cpLiveOddsBar i{height:100%;display:block;background:var(--accent);border-radius:999px 0 0 999px}
+@media(min-width:941px){
+ .runBracket:has(.cpLiveOdds) .runGames{grid-template-rows:repeat(2,156px)}
+ .runBracket:has(.cpLiveOdds) .runCol:last-child .runGames{grid-template-rows:156px;height:342px}
+ .runBracket:has(.cpLiveOdds) .runCol:nth-child(2) .runGame:first-child:before{height:176px}
+}
+@media(max-width:940px){
+ .runBracket:has(.cpLiveOdds) .runGames,.runBracket:has(.cpLiveOdds) .runCol:last-child .runGames{grid-template-rows:156px;grid-auto-rows:156px;height:auto}
+}
+@media(max-width:420px){.cpLiveOdds{padding:5px 7px 7px}.cpLiveOddsLabels{gap:3px;font-size:10px}.cpLiveOddsLabels>span{font-size:9px}}
