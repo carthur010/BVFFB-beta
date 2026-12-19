@@ -64,6 +64,32 @@ async function check() {
     }
     assert(app.innerHTML.length > 700,name);
   }
-  console.log('Passed beta snapshot, schedule, bracket, player and route checks.');
+  for (const tag of ['matchup-4-2','matchup-14-20','matchup-2-4']) {
+    ctx.location.hash='#'+tag;
+    ctx.ROUTE();
+    for(const section of ['Overview','Lineups','Analytics','History','Recap']) assert(app.innerHTML.includes('mc-panel-'+section),tag+': '+section);
+    for(const label of ['Archived Scores','Position Battles','What-If Simulator','Win Probability Tracker','Rivalry Timeline','Road to the Championship','Positional Scoring Ranks','Check Scores']) assert(app.innerHTML.includes(label),tag+': '+label);
+    assert.doesNotMatch(app.innerHTML,/NaN|undefined|Infinity/,tag);
+    assert.match(app.innerHTML,/Odds Do Not Use Archived Scores/);
+  }
+  ctx.location.hash='#matchup-4-2';
+  const snapshot=JSON.parse(JSON.stringify(ctx.ARCH));
+  snapshot.U=new Date().toISOString();
+  ctx.LIVE=snapshot; ctx.RESETNOW(); ctx.ROUTE();
+  assert.match(app.innerHTML,/Live Scores/);
+  assert.match(app.innerHTML,/Live Model/);
+  assert.doesNotMatch(app.innerHTML,/NaN|undefined|Infinity/);
+  snapshot.games[0].final=true;
+  snapshot.games[0].h.pts=140; snapshot.games[0].a.pts=125;
+  snapshot.games[0].h.pl.forEach(p=>p.st=2); snapshot.games[0].a.pl.forEach(p=>p.st=2);
+  ctx.RESETNOW(); ctx.ROUTE();
+  assert.match(app.innerHTML,/Final Game Story/);
+  assert.match(app.innerHTML,/140.00/);
+  assert.match(app.innerHTML,/data-mc-tab="Recap" class="on"/);
+  assert.doesNotMatch(app.innerHTML,/NaN|undefined|Infinity/);
+  ctx.LIVE=null;ctx.RESETNOW();ctx.ARCH=null;ctx.ROUTE();
+  assert.match(app.innerHTML,/Pregame/);
+  assert.doesNotMatch(app.innerHTML,/NaN|undefined|Infinity/);
+  console.log('Passed beta snapshot, schedule, bracket, player, matchup and route checks.');
 }
 check().catch(e => { console.error(e); process.exitCode = 1; });
