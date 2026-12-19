@@ -345,3 +345,28 @@ button.runSide:hover{background:var(--bg)}
 @media(max-width:650px){.mc-top,.mc-meta{padding:10px 12px}.mc-round{font-size:16px}.mc-match{gap:5px;padding:18px 10px 10px;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}.mc-team .tlogo{width:46px!important;height:46px!important}.mc-name{font-size:20px}.mc-score{font-size:40px}.mc-count{font-size:11px}.mc-margin,.mc-bartext{margin-left:12px;margin-right:12px;font-size:11px}.mc-bar{margin-left:12px;margin-right:12px}.mc-nav button{font-size:12px;padding:10px 0}.mc-insight{padding:10px}.mc-insight>b:first-of-type{font-size:21px}.mc-player summary{gap:4px}.mc-player summary>.mc-face{width:23px;height:23px}.mc-player summary>span>b{font-size:12px}.mc-player summary>strong{font-size:14px}.mc-player small{font-size:10px}.mc-pairnames,.mc-players{gap:8px}.mc-sim-grid{grid-template-columns:1fr}.mc-meetings .rec-row{grid-template-columns:78px minmax(0,1fr) auto;font-size:12px}}
 @media(max-width:365px){.mc-player summary>.mc-face{display:none}.mc-round{font-size:14px}.mc-insights{grid-template-columns:1fr}}
 .mc-nfl{width:14px;height:14px;object-fit:contain;vertical-align:middle}.mc-nfl[hidden]{display:none}
+
+/* Shared page headers use the Playoffs typography, colors and breakpoints. */
+.pageBanner .runHero{flex-wrap:wrap}
+.pageBanner .pageCopy{flex:1 1 260px;min-width:0}
+.pageBanner .runNav{grid-template-columns:repeat(var(--items),minmax(0,1fr));position:static}
+.pageBanner .runNav :is(a,button){display:flex;justify-content:center;align-items:center;min-width:0;overflow-wrap:anywhere}
+.pageBanner .runNav button{cursor:pointer;background:none;border:0;border-bottom:3px solid transparent;padding:13px 3px 10px;font:700 18px var(--display);color:var(--muted);text-transform:uppercase}
+.pageBanner .runNav button:is([aria-current],:hover){border-color:var(--accent);color:var(--ink)}
+.pageBanner .ctrl label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pageBanner .ctrl,.pageBanner .ynav{max-width:100%}
+.pageBanner .runHero :is(.xbtn,a.chip){background:white;color:#16213e;font:600 14px var(--body);border-radius:7px;padding:10px 12px;border:1px solid #dfe2ea;white-space:nowrap}
+.pageBanner #feedmsg:not(:empty){display:block;margin-top:5px;color:#fff}
+.ds>.pageBanner{margin-bottom:18px}
+.pageDetail .lede{margin:0}
+@media(max-width:940px){.pageBanner .runNav button{font-size:16px}.pageBanner .runNav.many{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){
+.pageBanner .runNav,.pageBanner .runNav.many{grid-template-columns:repeat(min(var(--items),3),minmax(0,1fr))}
+.pageBanner .runNav :is(a,button){font-size:15px;padding:9px 2px 6px;min-height:40px}
+.pageBanner .runNav.many>:last-child:nth-child(7){grid-column:1/-1}
+.pageBanner .pageCopy{flex-basis:190px}
+.pageBanner .runHero :is(.xbtn,a.chip){font-size:13px;padding:9px}
+.pageBanner .runHero h2{overflow-wrap:anywhere}
+.pageBanner .runHero .tl-row{flex-wrap:wrap}
+.pageBanner .ctrl select{max-width:100%}
+}
