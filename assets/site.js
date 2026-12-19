@@ -2684,38 +2684,34 @@ function vPlayoffs(){
     return `<details class="bx-h2h"><summary>Head-to-head</summary><div class="qh">
       <div class="qh-row"><span class="sub">All-time</span><b>${lead}</b></div>
       <div class="qh-row"><span class="sub">${CUR}</span><span>${thisY.length?thisY.map(x=>`Wk ${x.wk}: ${esc(M[x.r==='W'?a.m:b.m].short)} ${f2(Math.max(x.ms,x.os))}–${f2(Math.min(x.ms,x.os))}`).join(' · '):'Didn\'t meet'}</span></div>
-      ${(()=>{const hs=seedOf(a), ls=seedOf(b), r=seedFirstRound(hs,ls), n=r.w+r.l; if(!n) return '';
+      ${(()=>{const hs=seedOf(a), ls=seedOf(b), r=seedFirstRound(hs,ls), n=r.w+r.l; if(!n||g4||g3) return '';
         const hiT=hs<ls?a:b, loT=hiT===a?b:a, pm=hiT===a?p:1-p, hp=r.w/n;
         return `<div class="qh-row qh-hist"><span class="sub">History says</span><span><b>${hs} seeds are ${r.w}-${r.l}</b> vs ${ls} seeds in the first round.</span></div>`;})()}
       <div class="qh-row"><span class="sub">Playoffs</span><span>${po.length?po.map(x=>`<a href="#game-${x.y}-${x.wk}-${x.g.ht.id}">${x.y} ${rn(x.g).toLowerCase()}</a>: ${esc(M[x.r==='W'?a.m:b.m].short)} won`).join('<br>'):'First playoff meeting'}</span></div></div></details>`;};
-  // ---- 3. bracket
-  const slot=(t,val,o={})=>t?`<div class="bx-s ${o.w?'w':''} ${o.l?'l':''}"><span class="bx-sd">${seedOf(t)}</span>${tlogo(t,22)}<span class="bx-n"><b>${nm(t)}</b><small>${rec(t.w,t.l,t.t)}</small></span><span class="bx-v num">${val||''}</span></div>`:'';
-  const cand=(list,lbl)=>`<div class="bx-s cand"><span class="bx-sd"></span><span class="bx-cl"><small>${lbl}</small>${list.map(([t,p])=>`<span><b>${nm(t)}</b> ${pc(p)}</span>`).join('')}</span></div>`;
-  const game=(a,b,g,wk,link)=>{ // both teams known
-    const lv=L(a,b,wk); let va,vb,o1={},o2={};
-    if(g){const sa=g.ht===a?g.hs:g.as, sb=g.ht===b?g.hs:g.as; va=f2(sa); vb=f2(sb); o1={w:sa>sb,l:sa<sb}; o2={w:sb>sa,l:sb<sa};}
-    else if(lv){va=`<span class="live-n">${f2(lv[a.id].pts)}</span>`; vb=`<span class="live-n">${f2(lv[b.id].pts)}</span>`;}
-    else {const p=wp(a,b,wk); va=pc(p); vb=pc(1-p);}
-    const ext=wk===wks[0]&&!g?h2hCard(a,b):'';
-    const foot=g?`<a class="bx-f" href="#game-${g.y}-${g.wk}-${g.ht.id}">Recap ›</a>`:locked?`<a class="bx-f" href="#matchup-${a.id}-${b.id}">${lv?`<span class="pill p-live">Live</span> ${pc(wp(a,b,wk))} · `:''}Matchup ›</a>`:'';
-    return `<div class="bx-m">${slot(a,va,o1)}${slot(b,vb,o2)}${ext}${foot}</div>`;};
-  const qf=(x,y,g)=>game(sd(x),sd(y),g,wks[0]);
-  const sf=(top,qx,qy,gq,gs)=>{const t=sd(top), w=gq?win(gq):null;
-    if(w) return game(t,w,gs,wks[1]);
-    const p=wp(sd(qx),sd(qy),wks[0]);
-    return `<div class="bx-m">${slot(t,pc(P(t,'final')))}${cand([[sd(qx),p],[sd(qy),1-p]].sort((a,b)=>b[1]-a[1]),'Winner of '+qx+' vs '+qy)}</div>`;};
-  const half=ns=>ns.map(sd).map(t=>[t,P(t,'final')]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>0).slice(0,3);
-  const fa=gS1?win(gS1):null, fb=gS2?win(gS2):null;
-  const fin=fa&&fb?game(fa,fb,gF,wks[2]):`<div class="bx-m">${fa?slot(fa,pc(P(fa,'title'))):cand(half([1,4,5]),'Top half')}${fb?slot(fb,pc(P(fb,'title'))):cand(half([2,3,6]),'Bottom half')}</div>`;
-  const fav=seeds.slice().sort((a,b)=>P(b,'title')-P(a,'title'))[0];
-  const champ=gF?win(gF):null;
-  const bracket=`<div class="card" id="po-bracket"><div class="head" style="margin-bottom:14px"><h3>${locked?'':'Projected '}Bracket</h3><span class="sub">${locked?'seeds locked':'if the season ended on the most likely seeds'}</span></div>
-    <div class="bx"><div class="bx-col c1"><div class="bx-h">Quarterfinals <span>Wk ${wks[0]}</span></div><div class="bx-ms">${qf(4,5,g4)}${qf(3,6,g3)}</div></div>
-      <div class="bx-col c2"><div class="bx-h">Semifinals <span>Wk ${wks[1]}</span></div><div class="bx-ms">${sf(1,4,5,g4,gS1)}${sf(2,3,6,g3,gS2)}</div></div>
-      <div class="bx-col c3"><div class="bx-h">Championship <span>Wk ${wks[2]}</span></div><div class="bx-ms">${fin}<div class="bx-champ">${champ?`🏆 <b>${esc(champ.n)}</b> · ${nm(champ)}`:`Title favorite: <b>${nm(fav)}</b> ${pc(P(fav,'title'))}`}</div></div></div></div>
-    <p class="note"><span class="ph-only">Swipe for the semifinals and final. </span>Percentages are each team's chance to win that game, or to get to that spot when the opponent isn't set yet.</p></div>`;
-
-
+  const round=gS1&&gS2?2:g4&&g3?1:0;
+  const names=['Quarterfinals','Semifinals','Championship'];
+  const trophy='<svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h16v6c0 14-16 14-16 0zM8 7H3q0 10 7 10M24 7h5q0 10-7 10M16 21v6m-7 1h14"/></svg>';
+  const participant=(t,stat,cap,won=false)=>`<div class="runSide ${won?'runWon':''} ${myTeam()?.m===t.m?'runMine':''}"><span class="runSeed">${seedOf(t)}</span>${tlogo(t,32)}<span class="runName"><b>${nm(t)}</b><small>${esc(t.n)}</small></span><span class="runStat"><b>${stat}</b><small>${cap}</small></span></div>`;
+  const pending=(caption,desc)=>`<div class="runSide runPending"><span>?</span><div><b>${caption}</b><small>${desc}</small></div></div>`;
+  const match=(a,b,g,wk)=>{
+    const odds=wp(a,b,wk);
+    const row=(t,p)=>g?participant(t,f2(g.ht===t?g.hs:g.as),'Final',win(g)===t):participant(t,f1(NM.tm(t,wk).mu)+' proj',pc(p)+' to win',p>.5);
+    const link=g?'#game-'+g.y+'-'+g.wk+'-'+g.ht.id:'#matchup-'+a.id+'-'+b.id;
+    const body=row(a,odds)+row(b,1-odds);
+    return locked?`<a class="runGame" href="${link}">${body}</a>`:`<div class="runGame">${body}</div>`;
+  };
+  const semi=(i,a,b,q,g)=>q?match(sd(i),win(q),g,wks[1]):`<div class="runGame">${participant(sd(i),'Bye',pc(P(sd(i),'final'))+' to final')}${pending('Winner of '+a+' vs '+b,nm(sd(a))+' or '+nm(sd(b)))}</div>`;
+  const finalSide=(g,i)=>g?participant(win(g),pc(P(win(g),'title')),'to win'):pending('Semifinal '+i+' winner',i===1?'Seeds 1, 4 or 5':'Seeds 2, 3 or 6');
+  const finalCard=gS1&&gS2?match(win(gS1),win(gS2),gF,wks[2]):`<div class="runGame">${finalSide(gS1,1)}${finalSide(gS2,2)}</div>`;
+  const col=(i,games)=>`<section class="runCol ${i===round?'runActive':''}"><div class="runTitle"><h3>${names[i]}</h3><span>Wk ${wks[i]}</span></div><div class="runGames">${games}</div></section>`;
+  const bracket=`<div class="runBracket" aria-label="Playoff bracket">
+    ${col(0,match(sd(4),sd(5),g4,wks[0])+match(sd(3),sd(6),g3,wks[0]))}
+    ${col(1,semi(1,4,5,g4,gS1)+semi(2,3,6,g3,gS2))}
+    ${col(2,finalCard)}
+  </div>`;
+  const oddsStrip=`<section class="oddsPanel"><div class="runHead"><h3>Championship Odds</h3><a href="#playoffs-odds">Full Odds ›</a></div>
+    <div class="oddsLine">${seeds.slice().sort((a,b)=>P(b,'title')-P(a,'title')).map(t=>`<a href="#franchise-${t.m}"><span>${nm(t)}</span><b>${pc(P(t,'title'))}</b><i><em style="width:${100*P(t,'title')/maxT}%"></em></i></a>`).join('')}</div>
+    <small>${(locked?BS.N:N).toLocaleString()} simulations · Based on saved projections</small></section>`;
   // ================= this week + the teams (needs a locked bracket) =================
   let thisWeek='', teamsSec='', histSec='';
   if(locked&&BS){
@@ -2766,7 +2762,7 @@ function vPlayoffs(){
         <div class="pw-cols"><div>${stars(ra)}</div><div>${stars(rb)}</div></div>
         ${e&&Math.abs(e.d)>=1?`<div class="pw-edge">Biggest edge: <b>${nm(e.d>0?A:Bt)}'s ${lbl[e.k]||e.k}</b> project ${f1(Math.abs(e.d))} more</div>`:''}</div>`;};
     const watch=LU?`<div class="card" id="po-watch"><div class="head" style="margin-bottom:10px"><h3>Players to Watch</h3><span class="sub">Top projected starters · ESPN projections</span></div><div class="pw-grid">${wkGames.map(breakdown).join('')}</div></div>`:'';
-    thisWeek=`<h2 class="po-sh" id="po-week">This Week</h2><div class="grid2">${worth}${upset}</div>${watch}`;
+    thisWeek=`${live}<div class="matchPairs">${wkGames.map(g=>`<section>${muCardG(g)}${h2hCard(g.ht,g.at)}</section>`).join("")}</div>${alerts}<div class="grid2">${worth}${upset}</div>${watch}`;
 
     // 6. who's hot + 5. team profiles
     const stdev=a=>{const m=avg(a); return Math.sqrt(avg(a.map(x=>(x-m)*(x-m))));}; const allSd=S.list.map(t=>({t,sd:stdev(sc[t.id].map(x=>x.s))})).sort((a,b)=>a.sd-b.sd);
@@ -2801,7 +2797,7 @@ function vPlayoffs(){
         return `<td class="r tg-c" style="background:color-mix(in srgb,var(--gold) ${Math.round(x.p/(top?top.p:1)*45)}%,transparent)"><b class="num">${pc(x.p)}</b><small>${nm(f)} ${pc(Math.max(aw,1-aw))}</small></td>`;}).join('')}</tr>`).join('')}</tbody></table></div>
       <p class="note">Rows are the top half of the bracket (1, 4, 5), columns the bottom half (2, 3, 6). The small line is who would be favored in that title game.</p></div>`;
     histSec=historySays(seeds,P,wks,curWk,t=>nextOpp(t));
-    teamsSec=`<h2 class="po-sh" id="po-teams">The Teams</h2><div class="grid2">${hotCard}${semis||tg}</div>${profiles}${semis?tg:''}`;
+    teamsSec=`<div class="grid2">${hotCard}${semis||tg}</div>${profiles}${semis?tg:''}`;
   }
 
   // ---- 5. title race
@@ -2816,10 +2812,24 @@ function vPlayoffs(){
       <p class="note" style="margin:0 0 6px">${nm(lead)} peaked at ${pc(lp.p)} in Week ${lp.wk}${riser&&riser.d>.005?`. Biggest mover since Week ${H[H.length-1].wk}: ${nm(riser.t)}, up ${f0(riser.d*100)} points`:''}.</p>
       <div class="ch-d">${lineChart({xs,series:ser,yMin:0,yFmt:v=>v.toFixed(0)+'%',h:300,endLabels:1})}</div><div class="ch-m">${lineChart({xs,series:ser,yMin:0,yFmt:v=>v.toFixed(0)+'%',h:380,endLabels:1,w:380})}</div></div>`;}
 
-  const nav=`<nav class="secnav" aria-label="Jump to section">${[live?['po-live','Live']:null,['po-field','The Field'],seedGrid?['po-seeds','Seeding']:null,['po-bracket','Bracket'],thisWeek?['po-week','This Week']:null,teamsSec?['po-teams','Teams']:null,histSec?['po-history','History Says']:null,race?['po-race','Title Race']:null,['po-hist','History']].filter(Boolean).map(x=>`<button type="button" data-sec="${x[0]}" ${go(x[0])}>${x[1]}</button>`).join('')}</nav>`;
-  const lede=locked?`The ${CUR} bracket is set. ${nm(fav)} is the title favorite at ${pc(P(fav,'title'))}.`:`Seeds lock after Week ${S.reg}. ${nm(fav)} is the title favorite at ${pc(P(fav,'title'))}.`;
-  return `<div class="head"><div><h2>${CUR} Playoffs</h2><p class="lede">${lede}</p></div></div>${nav}
-    ${live}${field}${seedGrid}${bracket}${thisWeek}${teamsSec}${histSec}${race}<section id="po-hist"><div class="po-tabs" role="tablist"><button type="button" class="on" onclick="poTab(this,'po-seedh')">History by Seed</button><button type="button" onclick="poTab(this,'po-bye')">With A Bye</button><button type="button" onclick="poTab(this,'po-fh')">The Field's History</button></div>${seedHistory(seeds,t=>pc(P(t,'title')))}${withBye(seeds)}${fieldHistory(seeds,!locked)}</section>`;
+  const history=`<section id="po-hist"><div class="po-tabs" role="tablist"><button type="button" class="on" onclick="poTab(this,'po-seedh')">History by Seed</button><button type="button" onclick="poTab(this,'po-bye')">With A Bye</button><button type="button" onclick="poTab(this,'po-fh')">The Field's History</button></div>${seedHistory(seeds,t=>pc(P(t,'title')))}${withBye(seeds)}${fieldHistory(seeds,!locked)}</section>`+histSec;
+  const panels=[
+    ['','Bracket',bracket+oddsStrip],
+    ['-matchups','Matchups',thisWeek],
+    ['-odds','Odds',field+seedGrid+race],
+    ['-teams','Teams',teamsSec],
+    ['-history','History',history]
+  ].filter(x=>x[2]);
+  const current=panels.find(([key])=>location.hash==='#playoffs'+key)||panels[0];
+  return `<div class="postseason">
+    <header class="runHead runHero">
+      <div><h2>${CUR} Playoffs</h2><div class="runInfo">${locked?names[round]+' · Week '+wks[round]:'Projected seeds'} · Saved projections</div></div>
+      ${locked?`<a class="runPicks" href="#picks">${trophy} Make Picks</a>`:''}
+    </header>
+    <nav class="runNav" aria-label="Playoff sections">${panels.map(([key,name])=>`<a href="#playoffs${key}" ${key===current[0]?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
+    <div class="runPanel">${current[2]}</div>
+    <div class="runSource">${ticker()}${notes()}</div>
+  </div>`;
 }
 
 // record of the higher seed in first-round games between two seeds, six-team seasons
@@ -3047,7 +3057,7 @@ function route(){
   else if(h==='achievements'){g='achievements'; html=vAch();}
   else if(Object.hasOwn(labLinks,h.split("/")[0])){g="lab";html=labPage(h)}
   else html=vStandings();
-  app.innerHTML=(g==='home'?'':notes())+(g==='now'||g==='playoffs'?ticker():'')+titleCaseSubs(html).replace(/\b(20\d\d)–\1\b/g,'$1')+'<button class="xbtn totop" onclick="window.scrollTo(0,0)">Back To Top ↑</button>';
+  app.innerHTML=(g==='home'||g==='playoffs'?'':notes())+(g==='now'?ticker():'')+titleCaseSubs(html).replace(/\b(20\d\d)–\1\b/g,'$1')+'<button class="xbtn totop" onclick="window.scrollTo(0,0)">Back To Top ↑</button>';
   betaNav(g);enhance(h);
   if(innerWidth<640) app.querySelectorAll('.tblwrap').forEach(e=>{if(e.querySelector('.oh-grid')) e.scrollLeft=e.scrollWidth;});
   app.querySelectorAll('.secnav button').forEach(b=>{b.hidden=!document.getElementById(b.dataset.sec);});
